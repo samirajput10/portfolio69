@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+
+<!--[if IE 8]><html class="ie" xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-US" lang="en-US"> <![endif]-->
+<!--[if (gte IE 9)|!(IE)]><!-->
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-US" lang="en-US">
+<!--<![endif]-->
+
+<head>
+    <meta charset="utf-8">
+    <title>Portfolio – Pixel Forge</title>
+    <meta name="author" content="themesflat.com">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="description" content="Browse all work by Pixel Forge – AI video editing, graphics design, and AI commercials.">
+
+    <link rel="stylesheet" href="assets/fonts/fonts.css">
+    <link rel="stylesheet" href="assets/icon/icomoon/style.css">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="assets/css/animate.css">
+    <link rel="stylesheet" href="assets/css/odometer.min.css">
+    <link rel="stylesheet" href="assets/css/slick.css">
+    <link rel="stylesheet" href="assets/css/slick.theme.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/styles.css">
+    <link rel="shortcut icon" href="assets/images/logo/favicon.svg">
+    <link rel="apple-touch-icon-precomposed" href="assets/images/logo/favicon.svg">
+
+    <style>
+        /* ── PAGE LAYOUT ─────────────────────────── */
+        .portfolio-hero {
+            padding: 160px 0 64px;
+        }
+
+        .portfolio-hero .s-header {
+            margin-top: 16px;
+        }
+
+        /* ── FILTER TABS ────────────────────────── */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 56px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.12);
+            color: rgba(255,255,255,0.48);
+            padding: 9px 22px;
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-transform: uppercase;
+            font-family: inherit;
+        }
+
+        .filter-btn:hover {
+            border-color: rgba(255,255,255,0.3);
+            color: rgba(255,255,255,0.8);
+        }
+
+        .filter-btn.active {
+            background: var(--primary, #07C42C);
+            border-color: var(--primary, #07C42C);
+            color: #000;
+        }
+
+        /* ── SECTION GROUP ──────────────────────── */
+        .section-group {
+            margin-bottom: 72px;
+        }
+
+        .section-group-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .section-group-header .sec-tag {
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            font-weight: 700;
+            color: var(--primary, #07C42C);
+            text-transform: uppercase;
+        }
+
+        .section-group-header .sec-name {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #fff;
+            margin: 0;
+        }
+
+        .section-group-header .sec-count {
+            margin-left: auto;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            color: rgba(255,255,255,0.3);
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .section-group-header .sec-desc {
+            font-size: 12px;
+            color: rgba(255,255,255,0.4);
+            margin: 4px 0 0;
+            letter-spacing: 0.02em;
+        }
+
+        /* ── VIDEO GRID ─────────────────────────── */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+        }
+
+        @media (max-width: 767px) {
+            .video-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (min-width: 1200px) {
+            .video-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        /* ── VIDEO CARD ─────────────────────────── */
+        .video-card {
+            background: #111;
+            border: 1px solid rgba(255,255,255,0.07);
+            transition: border-color 0.3s ease, transform 0.3s ease;
+            position: relative;
+        }
+
+        .video-card:hover {
+            border-color: rgba(255,255,255,0.18);
+            transform: translateY(-3px);
+        }
+
+        .video-card .card-embed {
+            aspect-ratio: 16 / 9;
+            background: #000;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .video-card .card-embed iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* click-shield so the card layout doesn't get hijacked by iframe hover */
+        .video-card .embed-shield {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            cursor: default;
+            transition: opacity 0.2s;
+        }
+
+        .video-card:hover .embed-shield {
+            /* reveal play on hover */
+            pointer-events: none;
+        }
+
+        .video-card .play-hint {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.45);
+            opacity: 0;
+            transition: opacity 0.25s;
+            pointer-events: none;
+        }
+
+        .video-card:hover .play-hint {
+            opacity: 1;
+        }
+
+        .video-card .play-hint .play-icon {
+            width: 52px;
+            height: 52px;
+            border: 2px solid rgba(255,255,255,0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-card .play-hint .play-icon i {
+            font-size: 18px;
+            color: #fff;
+            margin-left: 3px;
+        }
+
+        .video-card .card-body {
+            padding: 20px 20px 22px;
+        }
+
+        .video-card .card-section-tag {
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+            color: var(--primary, #07C42C);
+            text-transform: uppercase;
+            margin: 0 0 8px;
+        }
+
+        .video-card .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #fff;
+            margin: 0 0 8px;
+            line-height: 1.3;
+        }
+
+        .video-card .card-desc {
+            font-size: 12px;
+            color: rgba(255,255,255,0.48);
+            margin: 0;
+            line-height: 1.55;
+        }
+
+        /* ── EMPTY STATE ─────────────────────────── */
+        .empty-portfolio {
+            text-align: center;
+            padding: 100px 20px;
+            border: 1px dashed rgba(255,255,255,0.1);
+        }
+
+        .empty-portfolio i {
+            font-size: 40px;
+            color: rgba(255,255,255,0.1);
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .empty-portfolio h4 {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: rgba(255,255,255,0.4);
+            margin: 0 0 10px;
+        }
+
+        .empty-portfolio p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.24);
+            margin: 0;
+            letter-spacing: 0.02em;
+        }
+
+        /* ── DIVIDER ─────────────────────────────── */
+        .section-divider {
+            border: none;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            margin: 0 0 64px;
+        }
+
+        /* ── HIDDEN ──────────────────────────────── */
+        .section-group.hidden { display: none; }
+    </style>
+</head>
+
+<body class="counter-scroll">
+    <canvas class="cursor-trail d-none d-xl-block" id="trail"></canvas>
+
+    <!-- Scroll Top -->
+    <button id="goTop">
+        <span class="border-progress"></span>
+        <span class="ic-wrap">
+            <span class="icon icon-arrow-caret-right"></span>
+        </span>
+    </button>
+
+    <!-- Preload -->
+    <div class="preloader overflow-hidden">
+        <div class="site-name"><span>PixelForge</span></div>
+        <div class="preloader-gutters">
+            <div class="bar"><div class="inner-bar"></div></div>
+            <div class="bar"><div class="inner-bar"></div></div>
+            <div class="bar"><div class="inner-bar"></div></div>
+            <div class="bar"><div class="inner-bar"></div></div>
+            <div class="bar"><div class="inner-bar"></div></div>
+            <div class="bar"><div class="inner-bar"></div></div>
+            <div class="bar"><div class="inner-bar"></div></div>
+            <div class="bar"><div class="inner-bar"></div></div>
+        </div>
+    </div>
+
+    <main id="wrapper">
+        <!-- Header -->
+        <header class="tf-header">
+            <div class="header-inner">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-6 col-md-1">
+                            <a href="index.html" class="logo-site">
+                                <i class="icon icon-davies-logo"></i>
+                            </a>
+                        </div>
+                        <div class="col-7 d-none d-md-block">
+                            <div class="box-navigation">
+                                <ul class="nav-menu-main">
+                                    <li class="menu-item"><a href="index.html#workScroll"
+                                            class="item-link link text-caption"><span>01 /</span>WORKS</a></li>
+                                    <li class="menu-item"><a href="index.html#serviceScroll"
+                                            class="item-link link text-caption"><span>02 /</span>SERVICES</a></li>
+                                    <li class="menu-item"><a href="index.html#aboutScroll"
+                                            class="item-link link text-caption"><span>03 /</span>ABOUT</a></li>
+                                    <li class="menu-item"><a href="index.html#contactScroll"
+                                            class="item-link link text-caption"><span>04 /</span>CONTACT</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-3 col-md-2 d-none d-sm-block">
+                            <div class="header-contact">
+                                <a href="mailto:halmarrsami@gmail.com" class="link text-caption"></a>
+                            </div>
+                        </div>
+                        <div class="col-6 col-sm-3 col-md-2 d-flex justify-content-end align-items-start">
+                            <button type="button" class="btn-mobile-menu open-mb-menu text-caption text-white link">
+                                <i class="icon icon-menu"></i>
+                                MENU
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero -->
+        <div class="portfolio-hero">
+            <div class="container">
+                <h6 class="mini-title text-caption text-white-64 effectFade fadeUp">PORTFOLIO</h6>
+                <div class="s-header">
+                    <h2 class="text-display-2 fw-semibold letter-space--3 effectFade fadeUp">
+                        All Work
+                    </h2>
+                    <a href="index.html" class="tf-btn">
+                        <i class="icon icon-arrow-long-left" style="margin-right:8px;"></i>
+                        BACK HOME
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Portfolio Content -->
+        <section class="flat-spacing" style="padding-top:0;padding-bottom:120px;">
+            <div class="container">
+                <hr class="section-divider">
+
+                <!-- Filter bar — injected by JS -->
+                <div class="filter-bar" id="filterBar"></div>
+
+                <!-- Sections + videos — injected by JS -->
+                <div id="portfolioContent"></div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="tf-footer">
+            <div class="container">
+                <div class="br-line"></div>
+            </div>
+            <div class="footer-inner">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p class="title text-has-dot text-caption fw-medium mb-md-0">
+                                <span class="br-dot"></span>
+                                WORKING GLOBALLY
+                            </p>
+                        </div>
+                        <div class="col-6 col-sm-2 col-md-1">
+                            <p class="footer-heading text-caption fw-medium text-white-64">SITEMAP</p>
+                        </div>
+                        <div class="col-6 col-sm-4 col-md-3">
+                            <ul class="footer-menu-list mb-sm-0">
+                                <li><a href="index.html#aboutScroll" class="link letter-space--2 h5">About</a></li>
+                                <li><a href="index.html#workScroll" class="link letter-space--2 h5">Works</a></li>
+                                <li><a href="index.html#serviceScroll" class="link letter-space--2 h5">Services</a></li>
+                                <li><a href="index.html#contactScroll" class="link letter-space--2 h5">Contact</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6 col-sm-2 col-md-1">
+                            <p class="footer-heading text-caption fw-medium text-white-64">SOCIALS</p>
+                        </div>
+                        <div class="col-6 col-sm-4 col-md-3">
+                            <ul class="footer-menu-list mb-0">
+                                <li><a href="#" class="link letter-space--2 h5">Twitter (X)</a></li>
+                                <li><a href="#" class="link letter-space--2 h5">Dribbble</a></li>
+                                <li><a href="#" class="link letter-space--2 h5">LinkedIn</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="container">
+                    <div class="img-agency">
+                        <img class="effectFade fadeZoom" loading="lazy" width="1293" height="269"
+                            src="assets/images/logo/agency.png" alt="Image">
+                    </div>
+                    <div class="bottom">
+                        <p class="text-nocopy text-caption fw-medium letter-space--1">
+                            © PIXEL FORGE'S PERSONAL PORTFOLIO
+                        </p>
+                        <a href="#" class="action-go-top tf-link-icon link text-caption fw-medium letter-space--1">
+                            BACK TO TOP
+                            <i class="icon icon-arrow-long-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Mobile Menu -->
+    <div class="offcanvas-menu">
+        <div class="offcanvas-content">
+            <div class="container h-100">
+                <div class="offcanvas-content_wrapin">
+                    <div class="canvas_head">
+                        <a href="index.html" class="logo-site">
+                            <i class="icon icon-davies-logo"></i>
+                        </a>
+                        <div class="btn-mobile-menu close-mb-menu text-caption link">
+                            <i class="icon icon-close"></i>
+                            CLOSE
+                        </div>
+                    </div>
+                    <div class="canvas_center">
+                        <ul class="nav-ul-mb">
+                            <li>
+                                <div class="item close-mb-menu">
+                                    <a href="index.html#workScroll" class="mb-menu-link text-display-1">
+                                        <span class="text">Works</span>
+                                        <div class="infiniteSlide_text_main">
+                                            <div class="infiniteSlide infiniteSlide_text" data-clone="5">
+                                                <p class="text-body-2 letter-space--1"><span class="text-primary">//</span> View Works</p>
+                                                <p class="text-body-2 letter-space--1"><span class="text-primary">//</span> View Works</p>
+                                                <p class="text-body-2 letter-space--1"><span class="text-primary">//</span> View Works</p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="item close-mb-menu">
+                                    <a href="index.html#aboutScroll" class="mb-menu-link text-display-1">
+                                        <span class="text">About</span>
+                                        <div class="infiniteSlide_text_main">
+                                            <div class="infiniteSlide infiniteSlide_text" data-clone="5">
+                                                <p class="text-body-2 letter-space--1"><span class="text-primary">//</span> View About</p>
+                                                <p class="text-body-2 letter-space--1"><span class="text-primary">//</span> View About</p>
+                                                <p class="text-body-2 letter-space--1"><span class="text-primary">//</span> View About</p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="item close-mb-menu">
+                                    <a href="index.html#serviceScroll" class="mb-menu-link text-display-1">
+                                        <span class="text">Services</span>
+                                        <div class="infiniteSlide_text_main">
+                                            <div class="infiniteSlide infiniteSlide_text" data-clone="5">
+                                                <p class="text-body-2 letter-space--1"><span class="text-primary">//</span> View Services</p>
+                                                <p class="text-body-2 letter-space--1"><span class="text-primary">//</span> View Services</p>
+                                                <p class="text-body-2 letter-space--1"><span class="text-primary">//</span> View Services</p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="item close-mb-menu">
+                                    <a href="index.html#contactScroll" class="mb-menu-link text-display-1">
+                                        <span class="text">Contact</span>
+                                        <div class="infiniteSlide_text_main">
+                                            <div class="infiniteSlide infiniteSlide_text" data-clone="5">
+                                                <p class="text-body-2 letter-space--1"><span class="text-primary">//</span> View Contact</p>
+                                                <p class="text-body-2 letter-space--1"><span class="text-primary">//</span> View Contact</p>
+                                                <p class="text-body-2 letter-space--1"><span class="text-primary">//</span> View Contact</p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="canvas_foot">
+                        <div class="left">
+                            <a href="mailto:pixelforge@gmail.com" class="link text-caption">PIXEL FORGE@GMAIL.COM</a>
+                            <p class="text-caption">CUP <span class="clock"></span></p>
+                        </div>
+                        <div class="right">
+                            <a href="#" class="tf-link-icon text-caption link"><i class="icon icon-arrow-top-right"></i>TWITTER (X)</a>
+                            <a href="#" class="tf-link-icon text-caption link"><i class="icon icon-arrow-top-right"></i>DRIBBBLE</a>
+                            <a href="#" class="tf-link-icon text-caption link"><i class="icon icon-arrow-top-right"></i>LINKEDIN</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Javascript -->
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/jquery.nice-select.min.js"></script>
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <script src="assets/js/slick.min.js"></script>
+    <script src="assets/js/odometer.min.js"></script>
+    <script src="assets/js/carousel.js"></script>
+    <script src="assets/js/infinityslide.js"></script>
+    <script src="assets/js/ScrollSmooth.js"></script>
+    <script src="assets/js/gsap.min.js"></script>
+    <script src="assets/js/SplitText.min.js"></script>
+    <script src="assets/js/ScrollTrigger.min.js"></script>
+    <script src="assets/js/ScrollToPlugin.min.js"></script>
+    <script src="assets/js/gsapAnimation.js"></script>
+    <script src="assets/js/main.js"></script>
+
+    <script>
+        // ── DATA ─────────────────────────────────────────────
+        var sections = JSON.parse(localStorage.getItem('pf_sections') || '[]');
+        var videos   = JSON.parse(localStorage.getItem('pf_videos')   || '[]');
+
+        var filterBar       = document.getElementById('filterBar');
+        var portfolioContent = document.getElementById('portfolioContent');
+
+        // ── ESCAPE HELPER ─────────────────────────────────────
+        function esc(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // ── BUILD PAGE ────────────────────────────────────────
+        function build() {
+            if (videos.length === 0) {
+                filterBar.innerHTML = '';
+                portfolioContent.innerHTML =
+                    '<div class="empty-portfolio">' +
+                        '<i class="icon icon-play-circle"></i>' +
+                        '<h4>No work added yet</h4>' +
+                        '<p>Check back soon — new projects are on their way.</p>' +
+                    '</div>';
+                return;
+            }
+
+            // Group videos by section
+            var grouped = {};   // sectionId → [video, …]
+            var order   = [];   // keeps insertion order of sections
+
+            videos.forEach(function(v) {
+                var key = v.sectionId || '__none__';
+                if (!grouped[key]) {
+                    grouped[key] = [];
+                    order.push(key);
+                }
+                grouped[key].push(v);
+            });
+
+            // ── FILTER BAR ──────────────────────────────────
+            var filterHTML = '<button class="filter-btn active" data-filter="all">All</button>';
+            order.forEach(function(secId) {
+                var sec  = sections.find(function(s) { return s.id === secId; });
+                var name = sec ? sec.name : 'Other';
+                filterHTML += '<button class="filter-btn" data-filter="' + esc(secId) + '">' + esc(name) + '</button>';
+            });
+            filterBar.innerHTML = filterHTML;
+
+            // ── SECTION GROUPS ──────────────────────────────
+            var contentHTML = '';
+            order.forEach(function(secId, idx) {
+                var sec      = sections.find(function(s) { return s.id === secId; });
+                var secName  = sec ? sec.name  : 'Other';
+                var secDesc  = sec ? sec.desc  : '';
+                var secSlug  = sec ? (sec.slug || '') : '';
+                var vList    = grouped[secId];
+                var count    = vList.length;
+
+                contentHTML +=
+                    '<div class="section-group" data-section="' + esc(secId) + '">' +
+                        '<div class="section-group-header">' +
+                            '<div>' +
+                                (secSlug ? '<p class="sec-tag">' + esc(secSlug) + '</p>' : '') +
+                                '<h3 class="sec-name">' + esc(secName) + '</h3>' +
+                                (secDesc ? '<p class="sec-desc">' + esc(secDesc) + '</p>' : '') +
+                            '</div>' +
+                            '<span class="sec-count">' + count + ' video' + (count !== 1 ? 's' : '') + '</span>' +
+                        '</div>' +
+                        '<div class="video-grid">';
+
+                vList.forEach(function(v) {
+                    contentHTML +=
+                        '<div class="video-card">' +
+                            '<div class="card-embed">' +
+                                v.embed +                      /* raw iframe from admin */
+                                '<div class="embed-shield"></div>' +
+                                '<div class="play-hint">' +
+                                    '<div class="play-icon">' +
+                                        '<i class="icon icon-arrow-caret-right"></i>' +
+                                    '</div>' +
+                                '</div>' +
+                            '</div>' +
+                            '<div class="card-body">' +
+                                '<p class="card-section-tag">' + esc(secName) + '</p>' +
+                                '<h4 class="card-title">' + esc(v.title) + '</h4>' +
+                                (v.desc ? '<p class="card-desc">' + esc(v.desc) + '</p>' : '') +
+                            '</div>' +
+                        '</div>';
+                });
+
+                contentHTML += '</div></div>';  // close video-grid + section-group
+            });
+
+            portfolioContent.innerHTML = contentHTML;
+        }
+
+        // ── FILTER ────────────────────────────────────────────
+        filterBar.addEventListener('click', function(e) {
+            var btn = e.target.closest('.filter-btn');
+            if (!btn) return;
+
+            document.querySelectorAll('.filter-btn').forEach(function(b) {
+                b.classList.remove('active');
+            });
+            btn.classList.add('active');
+
+            var filter = btn.getAttribute('data-filter');
+
+            document.querySelectorAll('.section-group').forEach(function(group) {
+                if (filter === 'all' || group.getAttribute('data-section') === filter) {
+                    group.classList.remove('hidden');
+                } else {
+                    group.classList.add('hidden');
+                }
+            });
+        });
+
+        // ── INIT ──────────────────────────────────────────────
+        build();
+    </script>
+</body>
+</html>

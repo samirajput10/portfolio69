@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-US" lang="en-US">
+<head>
+    <meta charset="utf-8">
+    <title>Admin Login – Pixel Forge</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <link rel="stylesheet" href="assets/fonts/fonts.css">
+    <link rel="stylesheet" href="assets/icon/icomoon/style.css">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/styles.css">
+    <link rel="shortcut icon" href="assets/images/logo/favicon.svg">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #0a0a0a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: inherit;
+        }
+
+        .login-wrap {
+            width: 100%;
+            max-width: 460px;
+            padding: 24px;
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .login-logo .logo-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            border: 1px solid rgba(255,255,255,0.12);
+            margin-bottom: 20px;
+        }
+
+        .login-logo .logo-mark svg { width: 24px; height: 28px; }
+
+        .login-logo h1 {
+            font-size: 13px;
+            letter-spacing: 0.15em;
+            font-weight: 600;
+            color: #fff;
+            margin: 0 0 6px;
+            text-transform: uppercase;
+        }
+
+        .login-logo p {
+            font-size: 12px;
+            color: rgba(255,255,255,0.4);
+            margin: 0;
+            letter-spacing: 0.05em;
+        }
+
+        .login-card {
+            background: #111;
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 40px;
+        }
+
+        .login-card h2 {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #fff;
+            margin: 0 0 8px;
+        }
+
+        .login-card .subtitle {
+            font-size: 13px;
+            color: rgba(255,255,255,0.4);
+            margin: 0 0 36px;
+            letter-spacing: 0.02em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            color: rgba(255,255,255,0.48);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .form-group .input-wrap {
+            position: relative;
+        }
+
+        .form-group input {
+            width: 100%;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff;
+            padding: 14px 16px;
+            font-size: 14px;
+            letter-spacing: 0.02em;
+            outline: none;
+            transition: border-color 0.2s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus {
+            border-color: #07C42C;
+            background: rgba(7,196,44,0.04);
+        }
+
+        .form-group input::placeholder { color: rgba(255,255,255,0.2); }
+
+        .form-group .toggle-pass {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.3);
+            cursor: pointer;
+            padding: 0;
+            font-size: 16px;
+            line-height: 1;
+            transition: color 0.2s;
+        }
+
+        .form-group .toggle-pass:hover { color: rgba(255,255,255,0.7); }
+
+        .error-msg {
+            background: rgba(255, 60, 60, 0.1);
+            border: 1px solid rgba(255, 60, 60, 0.3);
+            color: #ff6b6b;
+            font-size: 12px;
+            letter-spacing: 0.04em;
+            padding: 10px 14px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .error-msg.show { display: block; }
+
+        .btn-login {
+            width: 100%;
+            background: #07C42C;
+            border: none;
+            color: #000;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 16px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            font-family: inherit;
+            margin-top: 8px;
+        }
+
+        .btn-login:hover { background: #09e033; }
+        .btn-login:active { transform: scale(0.99); }
+
+        .btn-login.loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .login-hint {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 11px;
+            color: rgba(255,255,255,0.2);
+            letter-spacing: 0.06em;
+        }
+
+        .login-hint span { color: rgba(255,255,255,0.4); }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 32px;
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            color: rgba(255,255,255,0.3);
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover { color: rgba(255,255,255,0.7); }
+    </style>
+</head>
+<body>
+
+<div class="login-wrap">
+    <div class="login-logo">
+        <div class="logo-mark">
+            <svg viewBox="0 0 34 41" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.21094 0.400391C15.9908 0.392629 21.8983 0.597548 27.1426 5.65918C35.1922 13.4293 35.2468 26.7035 27.5312 34.7549C22.0053 40.1145 16.6295 40.3989 9.48535 40.4004L0.75 40.3945L0.751953 0.407227L9.21094 0.400391ZM21.5244 6.83496C16.6613 3.86011 10.4273 4.54391 4.91113 4.55664L17.2607 22.3262C19.5017 25.5466 21.7744 28.9254 24.0615 32.0889C24.847 31.468 25.7087 30.3488 26.2646 29.5088C28.7144 25.5207 29.444 20.7119 28.2871 16.1777C27.305 12.2252 25.0035 8.9637 21.5244 6.83496Z" fill="#07C42C"/>
+            </svg>
+        </div>
+        <h1>Pixel Forge</h1>
+        <p>Admin Panel</p>
+    </div>
+
+    <div class="login-card">
+        <h2>Welcome back</h2>
+        <p class="subtitle">Sign in to access your admin dashboard</p>
+
+        <div class="error-msg" id="errorMsg">
+            Incorrect username or password. Please try again.
+        </div>
+
+        <form id="loginForm" novalidate>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter your username" autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrap">
+                    <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
+                    <button type="button" class="toggle-pass" id="togglePass" title="Show/hide password">
+                        <i class="icon icon-eye" id="eyeIcon"></i>
+                    </button>
+                </div>
+            </div>
+            <button type="submit" class="btn-login" id="loginBtn">SIGN IN</button>
+        </form>
+
+        <p class="login-hint">Default credentials — user: <span>admin</span> · pass: <span>pixelforge2026</span></p>
+    </div>
+
+    <a href="index.html" class="back-link">
+        <i class="icon icon-arrow-long-left"></i>
+        Back to site
+    </a>
+</div>
+
+<script>
+    // Redirect if already logged in
+    if (sessionStorage.getItem('pf_admin_auth') === 'true') {
+        window.location.href = 'admin.html';
+    }
+
+    var ADMIN_USER = 'admin';
+    var ADMIN_PASS = 'pixelforge2026';
+
+    document.getElementById('togglePass').addEventListener('click', function () {
+        var inp = document.getElementById('password');
+        var icon = document.getElementById('eyeIcon');
+        if (inp.type === 'password') {
+            inp.type = 'text';
+            icon.className = 'icon icon-eye-slash';
+        } else {
+            inp.type = 'password';
+            icon.className = 'icon icon-eye';
+        }
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var user = document.getElementById('username').value.trim();
+        var pass = document.getElementById('password').value;
+        var btn  = document.getElementById('loginBtn');
+        var err  = document.getElementById('errorMsg');
+
+        err.classList.remove('show');
+        btn.classList.add('loading');
+        btn.textContent = 'SIGNING IN...';
+
+        setTimeout(function () {
+            if (user === ADMIN_USER && pass === ADMIN_PASS) {
+                sessionStorage.setItem('pf_admin_auth', 'true');
+                window.location.href = 'admin.html';
+            } else {
+                err.classList.add('show');
+                btn.classList.remove('loading');
+                btn.textContent = 'SIGN IN';
+            }
+        }, 600);
+    });
+</script>
+</body>
+</html>
